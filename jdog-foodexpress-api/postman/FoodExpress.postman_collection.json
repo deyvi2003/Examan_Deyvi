@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "JDOG - FoodExpress API",
+    "_postman_id": "8f954c81-9c37-4b5e-9b99-6b9f0a1c7b3f",
+    "description": "Colección para probar la API de FoodExpress (JDOG)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Categorias - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/categorias",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "categorias"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Bebidas\", \"descripcion\": \"Gaseosas y jugos\"}"
+        }
+      }
+    },
+    {
+      "name": "Categorias - Listar",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/categorias"
+      }
+    },
+    {
+      "name": "Clientes - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/clientes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombres\": \"Ana\", \"apellidos\": \"P\\u00e9rez\", \"email\": \"ana@food.com\", \"telefono\": \"999-111\", \"direccion\": \"Calle 1\"}"
+        }
+      }
+    },
+    {
+      "name": "Productos - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/productos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Hamburguesa Cl\\u00e1sica\", \"precio\": 18.5, \"categoria\": {\"id\": 1}}"
+        }
+      }
+    },
+    {
+      "name": "Pedidos - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/pedidos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"cliente\": {\"id\": 1}, \"detalles\": [{\"producto\": {\"id\": 1}, \"cantidad\": 2, \"precioUnitario\": 18.5}]}"
+        }
+      }
+    },
+    {
+      "name": "Pedidos - Cambiar estado a PAGADO",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/pedidos/1/estado?estado=PAGADO"
+      }
+    },
+    {
+      "name": "Pagos - Registrar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/pagos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pedido\": {\"id\": 1}, \"metodo\": \"TARJETA\", \"monto\": 37.0}"
+        }
+      }
+    }
+  ]
+}
